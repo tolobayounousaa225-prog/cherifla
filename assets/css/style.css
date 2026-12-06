@@ -251,7 +251,8 @@ p{ margin: 0 0 1em; color: var(--text-soft); }
 }
 
 /* ---------- Structures (cartes) ---------- */
-.struct-grid{ display:grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+.struct-grid{ display:grid; grid-template-columns: repeat(4, 1fr); gap: 26px; }
+@media (max-width: 1100px){ .struct-grid{ grid-template-columns: repeat(2, 1fr); } }
 .struct-card{
   background: var(--surface);
   border: 1px solid var(--line);
