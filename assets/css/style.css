@@ -204,6 +204,19 @@ strong{ color: var(--text); }
 /* ---------- En-tête : ombre au scroll ---------- */
 .site-header.scrolled{ box-shadow: 0 2px 18px -8px rgba(20,17,13,.18); }
 
+/* ---------- Barre de progression de lecture (pages longues) ---------- */
+.reading-progress{
+  position: fixed; top:0; left:0; right:0; height:3px; z-index:200;
+  background: transparent; pointer-events:none;
+}
+.reading-progress-bar{
+  height:100%; width:0%;
+  background: linear-gradient(90deg, var(--red) 0%, var(--green) 100%);
+}
+@media (prefers-reduced-motion: no-preference){
+  .reading-progress-bar{ transition: width .1s linear; }
+}
+
 /* ---------- Révélation au scroll ---------- */
 .js-reveal{
   opacity: 0; transform: translateY(18px);
@@ -663,3 +676,7 @@ strong{ color: var(--text); }
   border-radius: var(--radius-lg); overflow:hidden; border:1px solid var(--line);
   aspect-ratio: 4/3; width:100%;
 }
+.map-link{
+  display:inline-block; margin-top:10px; font-size:.84rem; font-weight:700; color: var(--red);
+}
+.map-link:hover{ text-decoration: underline; }

@@ -16,6 +16,20 @@
     });
   }
 
+  /* ---------- Barre de progression de lecture ---------- */
+  var progressBar = document.querySelector(".reading-progress-bar");
+  if (progressBar) {
+    var updateProgress = function () {
+      var scrollTop = window.scrollY;
+      var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      var pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      progressBar.style.width = Math.min(Math.max(pct, 0), 100) + "%";
+    };
+    updateProgress();
+    window.addEventListener("scroll", updateProgress, { passive: true });
+    window.addEventListener("resize", updateProgress);
+  }
+
   /* ---------- Ombre de l'en-tête au scroll ---------- */
   var header = document.querySelector(".site-header");
   if (header) {
