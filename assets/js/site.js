@@ -31,7 +31,7 @@
   /* ---------- Révélation au scroll ---------- */
   var revealSelectors = [
     ".struct-card", ".info-card", ".org-level", ".tl-item",
-    ".doc-card", ".fund-chip", ".pillars li", ".stat"
+    ".doc-card", ".fund-chip", ".pillars li", ".stat", ".mission-visual.emblem-visual"
   ];
   var revealEls = document.querySelectorAll(revealSelectors.join(","));
 
@@ -93,5 +93,30 @@
     } else {
       counters.forEach(animateCounter);
     }
+  }
+
+  /* ---------- Compte à rebours (prochain Congrès, estimation) ---------- */
+  var countdown = document.getElementById("congres-countdown");
+  if (countdown && countdown.dataset.target) {
+    var target = new Date(countdown.dataset.target).getTime();
+    var nums = countdown.querySelectorAll(".cd-num");
+    var tick = function () {
+      var diff = target - Date.now();
+      if (diff <= 0) {
+        nums.forEach(function (n) { n.textContent = "00"; });
+        return;
+      }
+      var pad = function (n) { return String(n).padStart(2, "0"); };
+      var days = Math.floor(diff / 86400000);
+      var hours = Math.floor((diff % 86400000) / 3600000);
+      var mins = Math.floor((diff % 3600000) / 60000);
+      var secs = Math.floor((diff % 60000) / 1000);
+      nums[0].textContent = days;
+      nums[1].textContent = pad(hours);
+      nums[2].textContent = pad(mins);
+      nums[3].textContent = pad(secs);
+    };
+    tick();
+    setInterval(tick, 1000);
   }
 })();

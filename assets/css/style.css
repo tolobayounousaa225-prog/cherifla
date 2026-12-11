@@ -150,8 +150,13 @@ strong{ color: var(--text); }
 .nav-toggle{
   display:none; width:40px; height:40px; align-items:center; justify-content:center;
   border:1.5px solid var(--line); border-radius: var(--radius); background: var(--surface);
-  font-size:1rem; cursor:pointer;
+  cursor:pointer; color: var(--text);
 }
+.nav-toggle svg{ display:block; }
+.nav-toggle .bar{ transition: transform .25s cubic-bezier(.4,0,.2,1), opacity .2s ease; transform-origin: 12px 12px; }
+.nav.open .nav-toggle .bar-1{ transform: translateY(6px) rotate(45deg); }
+.nav.open .nav-toggle .bar-2{ opacity:0; }
+.nav.open .nav-toggle .bar-3{ transform: translateY(-6px) rotate(-45deg); }
 
 @media (max-width: 920px){
   .nav-list{ display:none; }
@@ -311,6 +316,42 @@ strong{ color: var(--text); }
 @keyframes tickerScroll{ from{ transform: translateX(0); } to{ transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce){ .ticker-track{ animation:none; } }
 
+/* ---------- Compte à rebours (prochain Congrès) ---------- */
+.countdown-section{ padding: 72px 0; }
+.countdown-card{
+  display:grid; grid-template-columns: 1.3fr 1fr; gap:40px; align-items:center;
+  background: var(--surface); border:1px solid var(--line); border-radius: var(--radius-lg);
+  box-shadow: var(--shadow); padding: 40px 44px; position:relative; overflow:hidden;
+}
+.countdown-card::before{
+  content:""; position:absolute; inset-inline-start:0; top:0; bottom:0; width:5px;
+  background: linear-gradient(180deg, var(--red) 0 50%, var(--green) 50% 100%);
+}
+.countdown-info .eyebrow{ color: var(--red); }
+.countdown-info h2{ font-size:1.5rem; margin-bottom:10px; }
+.countdown-info p{ color: var(--text-soft); font-size:.92rem; max-width:480px; }
+.countdown-info .estimate-note{
+  display:inline-block; margin-top:10px; font-size:.72rem; font-weight:700; letter-spacing:.04em;
+  text-transform:uppercase; color: var(--text-soft); background: var(--bg);
+  border:1px solid var(--line); border-radius:999px; padding:4px 12px;
+}
+.countdown-timer{ display:grid; grid-template-columns: repeat(4, 1fr); gap:10px; }
+.cd-unit{
+  background: var(--bg); border:1px solid var(--line); border-radius: var(--radius);
+  text-align:center; padding: 16px 6px;
+}
+.cd-num{
+  display:block; font-family: var(--font-stat); font-weight:700; font-size:1.7rem;
+  color: var(--ink); line-height:1;
+}
+.cd-label{ display:block; margin-top:6px; font-size:.68rem; color: var(--text-soft); text-transform:uppercase; letter-spacing:.04em; }
+@media (max-width:860px){
+  .countdown-card{ grid-template-columns:1fr; padding:32px 28px; }
+}
+@media (max-width:480px){
+  .cd-num{ font-size:1.3rem; }
+}
+
 /* ---------- Sections génériques ---------- */
 .section{ padding: 96px 0; }
 .section-head{ max-width: 700px; margin-bottom: 48px; }
@@ -337,6 +378,27 @@ strong{ color: var(--text); }
   position:relative; margin:24px;
   color:#fff; font-family: var(--font-display); font-weight:600; font-size: 1.2rem;
   line-height:1.3;
+}
+.mission-visual.emblem-visual{
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  padding: 28px 24px; text-align:center;
+}
+.mission-visual.emblem-visual .emblem-svg{ width:100%; max-width:220px; height:auto; }
+.mission-visual.emblem-visual .tag{
+  margin: 14px 12px 0; font-size:.86rem; font-weight:500; line-height:1.5; opacity:.9;
+}
+.emblem-ring{ fill:none; }
+.emblem-ring-green{ stroke: var(--green-bright); stroke-dashoffset:578; transition: stroke-dashoffset 1.3s cubic-bezier(.4,0,.2,1) .05s; }
+.emblem-ring-white{ stroke: #fff; stroke-dashoffset:465; transition: stroke-dashoffset 1.3s cubic-bezier(.4,0,.2,1) .25s; }
+.emblem-ring-red{ stroke: var(--red-bright); stroke-dashoffset:352; transition: stroke-dashoffset 1.3s cubic-bezier(.4,0,.2,1) .45s; }
+.emblem-glyphs{ opacity:0; transition: opacity .9s ease .65s; }
+.mission-visual.emblem-visual.is-visible .emblem-ring-green,
+.mission-visual.emblem-visual.is-visible .emblem-ring-white,
+.mission-visual.emblem-visual.is-visible .emblem-ring-red{ stroke-dashoffset:0; }
+.mission-visual.emblem-visual.is-visible .emblem-glyphs{ opacity:1; }
+@media (prefers-reduced-motion: reduce){
+  .emblem-ring{ stroke-dashoffset:0 !important; transition:none !important; }
+  .emblem-glyphs{ opacity:1 !important; transition:none !important; }
 }
 .pillars{ list-style:none; margin:0; padding:0; display:grid; gap:22px; }
 .pillars li{ display:flex; gap:16px; align-items:flex-start; }
