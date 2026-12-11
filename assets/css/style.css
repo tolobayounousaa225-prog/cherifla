@@ -15,6 +15,7 @@
   --green-dark: #0A3F2B;
   --green-bright:#19B37A;  /* vert vif, pour les lueurs/dégradés */
   --gold:       #C9A449;   /* accent chaud, discret (liseré, icônes) */
+  --ci-orange:  #F2862A;   /* orange du drapeau ivoirien, usage ponctuel */
   --cream:      #F6F4EF;   /* fond clair, chaud mais sobre */
   --white:      #FFFFFF;
   --ink:        #14110D;   /* quasi-noir, chaud */
@@ -143,7 +144,9 @@ strong{ color: var(--text); }
 .nav-list{ display:flex; gap: 24px; list-style:none; margin:0; padding:0; font-weight:600; font-size:.88rem; }
 .nav-list a{ padding: 6px 0; border-bottom: 2px solid transparent; transition: border-color .15s, color .15s; color: var(--text-soft); }
 .nav-list a:hover, .nav-list a.active{ border-color: var(--red); color: var(--text); }
-.nav-cta{ padding: 10px 20px !important; }
+.nav-cta{ padding: 10px 20px !important; animation: ctaPulse 2.6s ease-in-out infinite; }
+@keyframes ctaPulse{ 0%,100%{ box-shadow:0 0 0 0 rgba(164,24,42,.35); } 50%{ box-shadow:0 0 0 7px rgba(164,24,42,0); } }
+@media (prefers-reduced-motion: reduce){ .nav-cta{ animation:none; } }
 .nav-toggle{
   display:none; width:40px; height:40px; align-items:center; justify-content:center;
   border:1.5px solid var(--line); border-radius: var(--radius); background: var(--surface);
@@ -179,6 +182,14 @@ strong{ color: var(--text); }
   .js-reveal{ opacity:1; transform:none; transition:none; }
 }
 
+/* ---------- Mini-drapeau ivoirien (repère national, quelques emplacements) ---------- */
+.flag-ci{
+  display:inline-block; vertical-align:middle; margin-right:7px; margin-top:-2px;
+  width:20px; height:14px; border-radius:2px; overflow:hidden;
+  background: linear-gradient(90deg, var(--ci-orange) 0 33.33%, #fff 33.33% 66.66%, var(--green) 66.66% 100%);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.4);
+}
+
 /* ---------- Bandeau d'autorité (reconnaissance officielle, toutes pages) ---------- */
 .auth-bar{
   background: var(--green-dark); color: rgba(255,255,255,.85);
@@ -204,6 +215,16 @@ strong{ color: var(--text); }
 .info-panel .row span:first-child{ color: var(--text-soft); }
 .info-panel .row span:last-child{ font-weight:700; font-family: var(--font-stat); color: var(--ink); }
 @media (max-width:860px){ .hero-auth .container{ grid-template-columns:1fr; } }
+.hero-auth .eyebrow, .hero-auth h1, .hero-auth p.lead, .hero-auth .hero-actions, .hero-auth .info-panel{
+  animation: heroRise .7s cubic-bezier(.2,.8,.2,1) both;
+}
+.hero-auth .eyebrow{ animation-delay:.02s; }
+.hero-auth h1{ animation-delay:.09s; }
+.hero-auth p.lead{ animation-delay:.17s; }
+.hero-auth .hero-actions{ animation-delay:.25s; }
+.hero-auth .info-panel{ animation-delay:.32s; }
+@keyframes heroRise{ from{ opacity:0; transform: translateY(18px); } to{ opacity:1; transform:none; } }
+@media (prefers-reduced-motion: reduce){ .hero-auth *{ animation:none !important; } }
 
 /* ---------- Hero (pages intérieures, conservé) ---------- */
 .hero{
@@ -260,11 +281,15 @@ strong{ color: var(--text); }
 /* ---------- Bande marquee (défilement discret) ---------- */
 .ticker{
   background: var(--green-dark); color: var(--cream);
-  padding: 13px 0; overflow:hidden; white-space:nowrap;
+  padding: 13px 0; overflow:hidden;
   font-weight:600; font-size:.82rem; letter-spacing:.03em;
 }
+.ticker-track{ display:inline-flex; white-space:nowrap; animation: tickerScroll 32s linear infinite; }
+.ticker:hover .ticker-track{ animation-play-state: paused; }
 .ticker span{ padding: 0 28px; }
 .ticker span::before{ content:"◆ "; color: #F0B8BE; }
+@keyframes tickerScroll{ from{ transform: translateX(0); } to{ transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce){ .ticker-track{ animation:none; } }
 
 /* ---------- Sections génériques ---------- */
 .section{ padding: 96px 0; }

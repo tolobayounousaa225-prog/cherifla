@@ -59,8 +59,8 @@
     revealEls.forEach(function (el) { io.observe(el); });
   }
 
-  /* ---------- Compteurs animés (statistiques du héros) ---------- */
-  var counters = document.querySelectorAll(".hero-stats .stat strong");
+  /* ---------- Compteurs animés (fiche d'identité du héros) ---------- */
+  var counters = document.querySelectorAll(".info-panel .row span:last-child");
   if (counters.length && !reduceMotion) {
     var animateCounter = function (el) {
       var raw = el.textContent.trim();
