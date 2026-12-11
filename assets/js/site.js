@@ -19,8 +19,10 @@
   /* ---------- Ombre de l'en-tête au scroll ---------- */
   var header = document.querySelector(".site-header");
   if (header) {
+    var heroFull = document.querySelector(".hero-full");
+    var threshold = heroFull ? Math.max(heroFull.offsetHeight - 140, 80) : 8;
     var onScroll = function () {
-      header.classList.toggle("scrolled", window.scrollY > 8);
+      header.classList.toggle("scrolled", window.scrollY > threshold);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
